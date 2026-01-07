@@ -32,6 +32,7 @@ struct AddShiftView: View {
                         let newDay = ShiftDayModel(date: selectedDate, shift: selectedShift, note: note)
                         context.insert(newDay)
                         try? context.save()
+                        NotificationManager.schedule(for: newDay)
                         dismiss()
                     }
                 }

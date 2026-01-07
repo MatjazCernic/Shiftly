@@ -30,9 +30,11 @@ struct EditShiftView: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") {
+                        NotificationManager.removeNotification(for: shiftDay.id)
                         shiftDay.shift = shift
                         shiftDay.note = note
                         try? context.save()
+                        NotificationManager.schedule(for: shiftDay)
                         dismiss()
                     }
                 }
